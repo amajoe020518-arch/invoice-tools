@@ -1,0 +1,17 @@
+name: Dev container CI
+on:
+    push:
+        branches: [main]
+    pull_request:
+permissions:
+        contents: read
+jobs:
+        test:
+            runs-on: ubuntu-latest
+            steps:
+                - uses: actions/checkout@v4
+                - uses: devcontainer/ci@v0
+                  with:
+                    imageName: invoice-tools-devcontainer
+                    push: never
+                    runCmd: pytest -q
