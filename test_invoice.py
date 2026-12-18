@@ -8,3 +8,6 @@ def test_total_with_vat():
 
 def test_rounds_half_up():
     assert invoice_total([("0.10", 1)], "0.05") == Decimal("0.11")
+
+def test_empty_invoice():
+    assert invoice_total([], "0.075") == Decimal("0.00")
